@@ -1,29 +1,32 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ArrowDown, Linkedin, Download } from "lucide-react"
-import { useState, useEffect } from "react"
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ArrowDown, Linkedin, Download } from "lucide-react";
+import { useState, useEffect } from "react";
 
 export function Hero() {
-  const [showScrollIndicator, setShowScrollIndicator] = useState(true)
+  const [showScrollIndicator, setShowScrollIndicator] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 100) {
-        setShowScrollIndicator(false)
+        setShowScrollIndicator(false);
       } else {
-        setShowScrollIndicator(true)
+        setShowScrollIndicator(true);
       }
-    }
+    };
 
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden">
+    <section
+      id="home"
+      className="relative h-screen flex items-center justify-center overflow-hidden"
+    >
       {/* Background Pattern */}
       <div className="absolute inset-0 z-0">
         <div className="relative h-full w-full bg-background">
@@ -54,7 +57,9 @@ export function Hero() {
             transition={{ delay: 0.6 }}
             className="space-y-4"
           >
-            <h2 className="text-xl md:text-2xl text-muted-foreground">Full Stack Developer</h2>
+            <h2 className="text-xl md:text-2xl text-muted-foreground">
+              Full Stack Developer
+            </h2>
             <div className="flex flex-wrap justify-center gap-2">
               <Badge variant="secondary">Team Leader</Badge>
               <Badge variant="secondary">Problem Solver</Badge>
@@ -68,8 +73,9 @@ export function Hero() {
             transition={{ delay: 0.8 }}
             className="text-lg text-muted-foreground max-w-2xl mx-auto"
           >
-            Passionate about creating responsive, user-friendly websites and applications. Skilled in modern frameworks
-            and always exploring new trends in web development.
+            Passionate about creating responsive, user-friendly websites and
+            applications. Skilled in modern frameworks and always exploring new
+            trends in web development.
           </motion.p>
 
           <motion.div
@@ -95,15 +101,12 @@ export function Hero() {
                 LinkedIn
               </a>
             </Button>
-            <Button variant="outline" size="lg">
+            <Button variant="outline" size="lg" asChild>
               <a
-                href="#"
+                href="/prathamesh_belvalkar_resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-2"
-                onClick={(e) => {
-                  e.preventDefault()
-                  // Add resume download logic here
-                  console.log("Download resume")
-                }}
               >
                 <Download className="w-4 h-4" />
                 Download Resume
@@ -116,12 +119,17 @@ export function Hero() {
       {/* Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: showScrollIndicator ? 1 : 0, y: showScrollIndicator ? 0 : 20 }}
+        animate={{
+          opacity: showScrollIndicator ? 1 : 0,
+          y: showScrollIndicator ? 0 : 20,
+        }}
         transition={{ duration: 0.3 }}
         className="absolute bottom-8 transform -translate-x-1/2 z-10 flex flex-col items-center"
       >
         <div className="flex flex-col items-center gap-2">
-          <span className="text-sm text-muted-foreground text-center">Scroll to explore</span>
+          <span className="text-sm text-muted-foreground text-center">
+            Scroll to explore
+          </span>
           <div className="w-6 h-10 border-2 border-muted-foreground/30 rounded-full flex justify-center">
             <motion.div
               animate={{
@@ -138,5 +146,5 @@ export function Hero() {
         </div>
       </motion.div>
     </section>
-  )
+  );
 }
