@@ -100,51 +100,39 @@ export function Contact() {
     }
 
     setIsSubmitting(true);
+    setStatus("idle");
 
-    try {
-      // Simulate API call
-      try {
-        // Submit to Formspree via fetch
-        const response = await fetch("https://formspree.io/f/mgegeqjq", {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-        });
-        if (response.ok) {
-          setStatus("success");
-          toast.success(
-            "Message sent successfully! I'll get back to you soon.",
-            {
-              duration: 4000,
-              style: {
-                background: "#10b981",
-                color: "white",
-              },
-            }
-          );
-          reset();
-        } else {
+    await toast.promise(
+      (async () => {
+        try {
+          const response = await fetch("https://formspree.io/f/mgegeqjq", {
+            method: "POST",
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+          });
+          if (response.ok) {
+            setStatus("success");
+            reset();
+          } else {
+            setStatus("error");
+            throw new Error("Failed to send message");
+          }
+        } catch (error) {
           setStatus("error");
+          throw error;
         }
-      } catch (error) {
-        setStatus("error");
+      })(),
+      {
+        loading: "Sending message...",
+        success: "Message sent successfully! I'll get back to you soon.",
+        error: "Failed to send message. Please try again.",
       }
+    );
 
-      reset();
-    } catch (error) {
-      toast.error("Failed to send message. Please try again.", {
-        duration: 4000,
-        style: {
-          background: "#ef4444",
-          color: "white",
-        },
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    setIsSubmitting(false);
   };
 
   return (
