@@ -221,7 +221,7 @@ export function Skills() {
         </AnimatePresence>
 
         {/* Skills Count */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
@@ -233,7 +233,7 @@ export function Skills() {
               ? "technologies"
               : activeCategory.toLowerCase() + " skills"}
           </p>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );
