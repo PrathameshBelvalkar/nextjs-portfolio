@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Mail, Linkedin, Globe, MapPin, Send } from "lucide-react";
+import { Mail, Linkedin, Globe, MapPin, Send, Phone } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -44,22 +44,16 @@ const contactInfo = [
     href: "mailto:prathamesh.belvalkar@email.com",
   },
   {
+    icon: Phone,
+    label: "Phone",
+    value: "+91 XXXXX XXXXX",
+    href: "tel:+91XXXXXXXXXX",
+  },
+  {
     icon: Linkedin,
     label: "LinkedIn",
     value: "prathamesh-belvalkar",
     href: "https://www.linkedin.com/in/prathamesh-belvalkar-83b72a267",
-  },
-  {
-    icon: Globe,
-    label: "Portfolio",
-    value: "prathameshbelvalkar.github.io",
-    href: "https://prathameshbelvalkar.github.io/PrathameshBelvalkarPortFolio/",
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: "Kolhapur, Maharashtra, India",
-    href: null,
   },
 ];
 
@@ -149,7 +143,7 @@ export function Contact() {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
+          {/* Contact Information with Map */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -165,48 +159,78 @@ export function Contact() {
               </p>
             </div>
 
-            <div className="space-y-4">
+            {/* Contact Info List */}
+            <div className="space-y-4 mb-8">
               {contactInfo.map((info, index) => {
                 const IconComponent = info.icon;
                 return (
                   <motion.div
                     key={info.label}
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
                     viewport={{ once: true }}
-                    whileHover={{ x: 5 }}
+                    className="flex items-center gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors"
                   >
-                    <Card className="hover:shadow-md transition-all duration-300">
-                      <CardContent className="p-4">
-                        <div className="flex items-center gap-4">
-                          <div className="p-2 bg-primary/10 rounded-lg">
-                            <IconComponent className="w-5 h-5 text-primary" />
-                          </div>
-                          <div className="flex-1">
-                            <p className="font-medium">{info.label}</p>
-                            {info.href ? (
-                              <a
-                                href={info.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-muted-foreground hover:text-primary transition-colors"
-                              >
-                                {info.value}
-                              </a>
-                            ) : (
-                              <p className="text-muted-foreground">
-                                {info.value}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                    <div className="p-2 bg-primary/10 rounded-lg">
+                      <IconComponent className="w-5 h-5 text-primary" />
+                    </div>
+                    <div className="flex-1">
+                      <p className="font-medium text-sm">{info.label}</p>
+                      {info.href ? (
+                        <a
+                          href={info.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                        >
+                          {info.value}
+                        </a>
+                      ) : (
+                        <p className="text-muted-foreground text-sm">
+                          {info.value}
+                        </p>
+                      )}
+                    </div>
                   </motion.div>
                 );
               })}
             </div>
+
+            {/* Map */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              viewport={{ once: true }}
+            >
+              <Card className="overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="relative h-64 bg-muted">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3821.74410609762!2d74.22340751176478!3d16.68968388401697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc1001071eccf71%3A0xbe4c888cb481c1f8!2sVardhaman%20Sankul%2C%20Mandlik%20Galli%2C%20Mangalwar%20Peth%2C%20Manganwlar%20Peth%2C%20Kolhapur%2C%20Maharashtra%20416012!5e0!3m2!1sen!2sin!4v1753806932062!5m2!1sen!2sin"
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+
+                    <div className="absolute bottom-3 left-3 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-lg shadow-lg">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="w-4 h-4 text-primary" />
+                        <div>
+                          <p className="font-medium text-sm">Kolhapur</p>
+                          <p className="text-xs text-muted-foreground">
+                            Maharashtra, India
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
           </motion.div>
 
           {/* Contact Form */}
@@ -231,7 +255,7 @@ export function Contact() {
                       <Label htmlFor="firstName">First Name</Label>
                       <Input
                         id="firstName"
-                        placeholder="John"
+                        placeholder="Enter first name"
                         {...register("firstName")}
                         className={errors.firstName ? "border-red-500" : ""}
                       />
@@ -249,7 +273,7 @@ export function Contact() {
                       <Label htmlFor="lastName">Last Name</Label>
                       <Input
                         id="lastName"
-                        placeholder="Doe"
+                        placeholder="Enter last name"
                         {...register("lastName")}
                         className={errors.lastName ? "border-red-500" : ""}
                       />
