@@ -13,26 +13,26 @@ import {
 
 const certifications = [
   {
-    title: "Laravel 11",
-    issuer: "Udemy",
-    year: "2025",
-    image:
-      "https://udemy-certificate.s3.amazonaws.com/image/UC-2c908eb8-0f43-421e-808c-015553b02549.jpg?v=1753800192000",
-  },
-  {
     title: "React Query / TanStack Query",
     issuer: "Udemy",
     year: "2024",
     image:
-      "https://udemy-certificate.s3.amazonaws.com/image/UC-461b7ca4-6433-4078-b471-da35c183fade.jpg?v=1736399536000",
+    "https://udemy-certificate.s3.amazonaws.com/image/UC-461b7ca4-6433-4078-b471-da35c183fade.jpg?v=1736399536000",
   },
   {
     title: "React - The Complete Guide 2025",
     issuer: "Udemy",
     year: "2024",
     image:
-      "https://udemy-certificate.s3.amazonaws.com/image/UC-f285a903-1775-4ace-a112-ad81bc02fb53.jpg?v=1742661571000",
+    "https://udemy-certificate.s3.amazonaws.com/image/UC-f285a903-1775-4ace-a112-ad81bc02fb53.jpg?v=1742661571000",
   },
+  {
+    title: "Laravel 11",
+    issuer: "Udemy",
+    year: "2025",
+    image:
+      "https://udemy-certificate.s3.amazonaws.com/image/UC-2c908eb8-0f43-421e-808c-015553b02549.jpg?v=1753800192000",
+  }
 ];
 
 export function Certifications() {
