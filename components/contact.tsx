@@ -46,8 +46,8 @@ const contactInfo = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+91 XXXXX XXXXX",
-    href: "tel:+91XXXXXXXXXX",
+    value: "+91-8329247172",
+    href: "tel:+918329247172",
   },
   {
     icon: Linkedin,
