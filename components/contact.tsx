@@ -59,6 +59,7 @@ const contactInfo = [
 
 export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
   const {
     register,
@@ -68,6 +69,7 @@ export function Contact() {
     watch,
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
+    mode: "onTouched",
   });
 
   const watchedMessage = watch("message", "");
@@ -101,15 +103,35 @@ export function Contact() {
 
     try {
       // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-
-      toast.success("Message sent successfully! I'll get back to you soon.", {
-        duration: 4000,
-        style: {
-          background: "#10b981",
-          color: "white",
-        },
-      });
+      try {
+        // Submit to Formspree via fetch
+        const response = await fetch("https://formspree.io/f/mgegeqjq", {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        });
+        if (response.ok) {
+          setStatus("success");
+          toast.success(
+            "Message sent successfully! I'll get back to you soon.",
+            {
+              duration: 4000,
+              style: {
+                background: "#10b981",
+                color: "white",
+              },
+            }
+          );
+          reset();
+        } else {
+          setStatus("error");
+        }
+      } catch (error) {
+        setStatus("error");
+      }
 
       reset();
     } catch (error) {
