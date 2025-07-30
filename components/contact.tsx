@@ -40,8 +40,8 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "prathamesh.belvalkar@email.com",
-    href: "mailto:prathamesh.belvalkar@email.com",
+    value: "prathameshbelvalkars@gmail.com",
+    href: "mailto:prathameshbelvalkars@gmail.com",
   },
   {
     icon: Phone,
