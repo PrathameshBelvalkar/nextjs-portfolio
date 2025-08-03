@@ -46,8 +46,8 @@ const contactInfo = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+91-8329247172",
-    href: "tel:+918329247172",
+    value: "+91-83xxxxxxx2",
+    href: "tel:+918329247172", // Masked, so not clickable
   },
   {
     icon: Linkedin,
@@ -218,7 +218,7 @@ export function Contact() {
                 <CardContent className="p-0">
                   <div className="relative h-64 bg-muted">
                     <iframe
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3821.74410609762!2d74.22340751176478!3d16.68968388401697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc1001071eccf71%3A0xbe4c888cb481c1f8!2sVardhaman%20Sankul%2C%20Mandlik%20Galli%2C%20Mangalwar%20Peth%2C%20Manganwlar%20Peth%2C%20Kolhapur%2C%20Maharashtra%20416012!5e0!3m2!1sen!2sin!4v1753806932062!5m2!1sen!2sin"
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d61141.893088749675!2d74.19758252668602!3d16.708464454126226!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc1000cdec07a29%3A0xece8ea642952e42f!2sKolhapur%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1754152888646!5m2!1sen!2sin"
                       width="100%"
                       height="100%"
                       style={{ border: 0 }}
